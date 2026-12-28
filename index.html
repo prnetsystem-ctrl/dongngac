@@ -610,8 +610,8 @@ tr.row-new{animation:rowFlash 2.6s ease}
       <input type="hidden" id="e_row">
       <div class="fgrid">
         <div class="fg">
-          <label>Phòng ban <span class="col-tag">(Tab Sheet)</span></label>
-          <input id="e_dept" readonly style="background:var(--bg)">
+          <label>Phòng ban <span class="col-tag">(Tab Sheet)</span> <b class="req">*</b><span class="auto-hint" id="e_dept_hint"></span></label>
+          <select id="e_dept" required></select>
         </div>
         <div class="fg">
           <label>Ngày giao <span class="col-tag">(Cột C)</span></label>
@@ -1211,7 +1211,9 @@ function updateStatus() {
 
 function fillSelects() {
   el("dept").innerHTML = '<option value="">Toàn phường (10 phòng ban)</option>' + DEPTS.map(d => `<option>${esc(d)}</option>`).join("");
-  el("f_dept").innerHTML = DEPTS.map(d => `<option>${esc(d)}</option>`).join("");
+  const deptOptsHtml = DEPTS.map(d => `<option>${esc(d)}</option>`).join("");
+  el("f_dept").innerHTML = deptOptsHtml;
+  el("e_dept").innerHTML = deptOptsHtml;
 
   const moDescHtml = Array.from({length: 12}, (_, i) => {
     const mv = 12 - i;
@@ -1973,6 +1975,7 @@ function openEdit(dept, row) {
   el("e_dept_orig").value = dept;
   el("e_row").value = row;
   el("e_dept").value = dept;
+  el("e_dept_hint").textContent = "";
   el("e_ng").value = normalizeVnDateDisplay(item.ng);
   el("e_mo").value = item.m;
   el("e_wk").value = item.w;
@@ -1990,6 +1993,10 @@ function openEdit(dept, row) {
   el("e_fileInfo").textContent = item.docUrl ? "Có tệp" : "Tùy chọn";
   el("editModal").classList.remove("hide");
 }
+el("e_dept").onchange = () => {
+  const moved = el("e_dept").value !== el("e_dept_orig").value;
+  el("e_dept_hint").textContent = moved ? "· sẽ chuyển tab" : "";
+};
 function closeEdit() { el("editModal").classList.add("hide"); closeVnCal(); }
 el("closeModal").onclick = closeEdit;
 el("btnCancelEdit").onclick = closeEdit;
@@ -2005,13 +2012,15 @@ el("editForm").onsubmit = async e => {
   if (ngRaw && !ngParsed) { showAlert(`Ngày giao chưa đúng định dạng ngày/tháng/năm (VD: 23/12/${CURRENT_YEAR}).`, "err"); el("e_ng").focus(); return; }
   if (dueRaw && !dueParsed) { showAlert(`Hạn hoàn thành chưa đúng định dạng ngày/tháng/năm (VD: 31/12/${CURRENT_YEAR}).`, "err"); el("e_due").focus(); return; }
 
-  const dept = el("e_dept_orig").value;
+  const deptOrig = el("e_dept_orig").value;
+  const newDept = el("e_dept").value;
+  const isMoving = newDept !== deptOrig;
   const row = +el("e_row").value;
   const st = +el("e_st").value;
   const doc = el("e_doc").value.trim();
   const kq = el("e_kq").value.trim();
   const hasNewFile = !!(el("e_file").files && el("e_file").files[0]);
-  const item = ROWS.find(x => x.d === dept && x.r === row);
+  const item = ROWS.find(x => x.d === deptOrig && x.r === row);
   const origDoc = item ? cleanDocText(item.doc) : "";
   const isNewDoc = doc !== "" && doc !== origDoc;
   const hasOldKqUrl = !!(item && String(item.kqUrl || "").trim());
@@ -2022,8 +2031,12 @@ el("editForm").onsubmit = async e => {
     return;
   }
 
+  if (isMoving && !confirm(`Xác nhận chuyển công việc này từ "${deptOrig}" sang "${newDept}"?\n\nCông việc sẽ được chuyển sang tab Sheet của "${newDept}" và xoá khỏi tab "${deptOrig}".`)) {
+    return;
+  }
+
   const btn = el("btnSaveEdit");
-  setSaveBtnState(btn, true, "Đang lưu thay đổi…");
+  setSaveBtnState(btn, true, isMoving ? "Đang chuyển phòng ban…" : "Đang lưu thay đổi…");
 
   const ng = ngParsed ? ngParsed.formatted : "";
   const m = +el("e_mo").value;
@@ -2038,35 +2051,55 @@ el("editForm").onsubmit = async e => {
 
   try {
     const filePayload = await readFileAsPayload(el("e_file"));
-    if (filePayload) setSaveBtnState(btn, true, "Đang tải tệp & lưu…");
+    if (filePayload) setSaveBtnState(btn, true, isMoving ? "Đang tải tệp & chuyển phòng…" : "Đang tải tệp & lưu…");
 
     const res = await postAction({
       action: "update",
-      dept, row, ng, m, w,
+      dept: deptOrig,
+      newDept,
+      row, ng, m, w,
       stText: ST[st][0],
       tx, doc, src, flow, lead, due, kq, ly, gc,
       file: filePayload
     });
     dataVersion++;
-    const updatedYr = (ngParsed && ngParsed.year) || (item && getRowYear(item)) || (dueParsed && dueParsed.year) || CURRENT_YEAR;
-    if (item) {
-      Object.assign(item, {
-        ng, yr: updatedYr, m, w, st, tx,
-        doc: doc || res.fileName || item.doc || "",
-        docUrl: res.fileUrl || item.docUrl || "",
-        kqUrl: (res && res.kqUrl) || item.kqUrl || "",
-        src, fl: flowCode(flow), lead, due, kq, ly, gc
-      });
+
+    const finalDept = (res && res.moved && res.dept) ? res.dept : deptOrig;
+    const finalRow = (res && res.moved && res.row) ? res.row : row;
+    const updatedYr = (res && res.yr) || (ngParsed && ngParsed.year) || (item && getRowYear(item)) || (dueParsed && dueParsed.year) || CURRENT_YEAR;
+    const updatedData = {
+      d: finalDept,
+      r: finalRow,
+      ng, yr: updatedYr, m, w, st, tx,
+      doc: doc || res.fileName || (item && item.doc) || "",
+      docUrl: res.fileUrl || (item && item.docUrl) || "",
+      kqUrl: (res && res.kqUrl) || (item && item.kqUrl) || "",
+      src, fl: flowCode(flow), lead, due, kq, ly, gc
+    };
+
+    if (res && res.moved) {
+      // Xoá bản ghi ở tab phòng ban cũ, dịch chỉ số dòng phía dưới lên 1 rồi thêm vào tab phòng ban mới
+      ROWS = ROWS.filter(x => !(x.d === deptOrig && x.r === row));
+      ROWS.forEach(x => { if (x.d === deptOrig && x.r > row) x.r--; });
+      ROWS.push(updatedData);
+
+      const recIdx = RECENT.findIndex(x => x.d === deptOrig && x.r === row);
+      if (recIdx !== -1) RECENT[recIdx] = { ...updatedData };
+      RECENT.forEach(x => { if (x.d === deptOrig && x.r > row) x.r--; });
+    } else if (item) {
+      Object.assign(item, updatedData);
     }
+
     saveLocalCache(ROWS);
-    el("dept").value = dept;
-    el("f_dept").value = dept;
-    lastNewKey = `${dept}__${row}`;
+    el("dept").value = finalDept;
+    el("f_dept").value = finalDept;
+    lastNewKey = `${finalDept}__${finalRow}`;
+    renderRecent();
     renderList();
     populateLeadSuggestions();
     closeEdit();
     if (el("xl").classList.contains("hide")) switchTab("list");
-    toast(`Đã lưu thay đổi (${dept}) ✓`, "ok");
+    toast(res && res.moved ? `Đã chuyển công việc từ ${deptOrig} sang ${finalDept} ✓` : `Đã lưu thay đổi (${finalDept}) ✓`, "ok");
   } catch (err) {
     showAlert(err.message, "err");
     toast("Cập nhật thất bại!", "err");
