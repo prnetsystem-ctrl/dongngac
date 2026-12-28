@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sổ theo dõi tiến độ công việc - UBND Phường Đông Ngạc 2026</title>
+<title>Theo dõi nhiệm vụ của UBND phường Đông Ngạc</title>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
 <style>
 :root{--bg:#f4f6fa;--card:#fff;--tx:#1d2433;--mu:#667085;--bd:#e3e8ef;--bd2:#cfd6e3;--pr:#1e4fa3;--ok:#2e9e5b;--late:#e08a00;--nd:#d6453d;--pe:#7a8599}
@@ -11,9 +11,11 @@
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;display:flex;flex-direction:column;min-height:100vh;font:14px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
-header{background:#1e4fa3;color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-header h1{margin:0;font-size:18px}
-header p{margin:2px 0 0;opacity:.85;font-size:12px}
+header{background:#1e4fa3;color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.hd-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.hd-logo{height:44px;width:44px;object-fit:contain;flex-shrink:0;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.18))}
+header h1{margin:0;font-size:18px;line-height:1.25}
+header p{margin:3px 0 0;opacity:.88;font-size:12px}
 .hd-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 header a.lnk, header button.auth-btn{color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.28);display:inline-flex;align-items:center;gap:5px;transition:all .15s ease;line-height:1.35}
 header a.lnk:hover, header button.auth-btn:hover{background:rgba(255,255,255,.26)}
@@ -317,9 +319,12 @@ tr.row-new{animation:rowFlash 2.6s ease}
 <body>
 
 <header>
-  <div>
-    <h1 id="pageTitle">Sổ theo dõi tiến độ công việc - UBND Phường Đông Ngạc 2026</h1>
-    <p>Cập nhật nhanh chóng, thuận tiện và tăng tính bảo mật thông tin</p>
+  <div class="hd-brand">
+    <img src="https://i.ibb.co/n8nDft7Q/Logo-Hanoi.png" alt="Logo Hà Nội" class="hd-logo" border="0">
+    <div>
+      <h1 id="pageTitle">Theo dõi nhiệm vụ của UBND phường Đông Ngạc</h1>
+      <p>Cập nhật nhanh chóng, thuận tiện và tăng tính bảo mật thông tin</p>
+    </div>
   </div>
   <div class="hd-actions">
     <a class="lnk" href="https://prnetsystem-ctrl.github.io/dongngac/" target="_blank" rel="noopener">↗ Báo cáo tổng hợp</a>
@@ -1912,7 +1917,7 @@ async function deleteRow(dept, row, btnEl) {
 
 /* ==================== KHỞI TẠO & ĐỒNG BỘ ==================== */
 function init() {
-  const titleText = `Sổ theo dõi tiến độ công việc - UBND Phường Đông Ngạc ${CURRENT_YEAR}`;
+  const titleText = "Theo dõi nhiệm vụ của UBND phường Đông Ngạc";
   document.title = titleText;
   el("pageTitle").textContent = titleText;
   el("cpYear").textContent = String(CURRENT_YEAR);
