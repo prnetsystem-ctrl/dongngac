@@ -9,20 +9,22 @@
 :root{--bg:#f4f6fa;--card:#fff;--tx:#1d2433;--mu:#667085;--bd:#e3e8ef;--bd2:#cfd6e3;--pr:#1e4fa3;--ok:#2e9e5b;--late:#e08a00;--nd:#d6453d;--pe:#7a8599}
 @media (prefers-color-scheme:dark){:root{--bg:#12161f;--card:#1b2130;--tx:#e8ecf4;--mu:#97a1b5;--bd:#2c3446;--bd2:#3b465e;--pr:#6f9bf0}}
 *{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;display:flex;flex-direction:column;min-height:100vh;font:14px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
-header{background:#1e4fa3;color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.hd-brand{display:flex;align-items:center;gap:12px;min-width:0}
+html{min-height:100%;overflow-x:clip}
+body{margin:0;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;width:100%;overflow-x:clip;font:14px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:#1e4fa3;color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;width:100%;max-width:100%}
+.hd-brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 auto}
+.hd-brand>div{min-width:0;flex:1}
 .hd-logo{height:44px;width:44px;object-fit:contain;flex-shrink:0;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.18))}
-header h1{margin:0;font-size:18px;line-height:1.25}
-header p{margin:3px 0 0;opacity:.88;font-size:12px}
-.hd-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-header a.lnk, header button.auth-btn{color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.28);display:inline-flex;align-items:center;gap:5px;transition:all .15s ease;line-height:1.35}
+header h1{margin:0;font-size:18px;line-height:1.25;overflow-wrap:break-word}
+header p{margin:3px 0 0;opacity:.88;font-size:12px;line-height:1.35;overflow-wrap:break-word}
+.hd-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex-shrink:0;max-width:100%}
+header a.lnk, header button.auth-btn{color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.28);display:inline-flex;align-items:center;gap:5px;transition:all .15s ease;line-height:1.35;white-space:nowrap}
 header a.lnk:hover, header button.auth-btn:hover{background:rgba(255,255,255,.26)}
 header button.auth-btn.is-admin{background:#e6f6ec;color:#14532d;border-color:#9ad9b4}
 header button.auth-btn.is-admin:hover{background:#d0f0dc}
 
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:1000;box-shadow:0 2px 4px rgba(0,0,0,.05)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:1000;box-shadow:0 2px 4px rgba(0,0,0,.05);flex-shrink:0;width:100%;max-width:100%}
+.bar label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:13.5px}
 select,input,textarea,button{padding:6px 10px;border:1px solid var(--bd2);border-radius:8px;background:var(--card);color:var(--tx);font:inherit}
 select:focus,input:focus,textarea:focus{outline:none;border-color:var(--pr);box-shadow:0 0 0 2px rgba(30,79,163,.12)}
 textarea{resize:vertical;min-height:58px;width:100%}
@@ -160,7 +162,7 @@ button{cursor:pointer}
 @media (max-width:980px){.xl-tbl{min-width:960px}}
 
 /* Chừa khoảng trống đáy để không bị Footer cố định che mất dòng cuối */
-main{flex:1;width:100%;padding:14px 20px 68px;max-width:1280px;margin:0 auto;position:relative;min-height:60vh}
+main{flex:1 0 auto;width:100%;min-width:0;padding:14px 20px 68px;max-width:1280px;margin:0 auto;position:relative;min-height:60vh}
 
 #loadingOverlay{position:absolute;inset:0 0 44px 0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:110px;z-index:999;text-align:center}
 .spinner{width:46px;height:46px;border:5px solid #e3e8ef;border-top:5px solid #1e4fa3;border-radius:50%;animation:spin 1s linear infinite;margin-bottom:16px}
@@ -172,13 +174,14 @@ main{flex:1;width:100%;padding:14px 20px 68px;max-width:1280px;margin:0 auto;pos
   #loadingOverlay p{color:#97a1b5}
 }
 
-.status-bar{margin-bottom:12px;padding:8px 14px;background:#fff3e0;border-left:4px solid #ff9800;border-radius:4px;font-size:13px;color:#333;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
-.status-bar span.dot{color:#ff9800;font-size:16px;line-height:1}
+.status-bar{margin-bottom:12px;padding:8px 14px;background:#fff3e0;border-left:4px solid #ff9800;border-radius:4px;font-size:13px;color:#333;display:flex;align-items:flex-start;flex-wrap:nowrap;gap:8px;line-height:1.4}
+.status-bar span.dot{color:#ff9800;font-size:14px;line-height:1.4;flex-shrink:0}
+#statusText{flex:1;min-width:0;overflow-wrap:break-word}
 .note{border-radius:8px;padding:9px 12px;font-size:13px;margin-bottom:12px;background:#fff7e0;color:#6b5200;border:1px solid #f1dc9a}
 .note.ok{background:#e6f6ec;color:#1d5c37;border-color:#b6e2c5}
 .note.err{background:#fdecec;color:#8a1c17;border-color:#f5bcbc}
 
-.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:14px;min-width:0;max-width:100%}
 .card h3{margin:0 0 12px;font-size:15.5px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--tx)}
 .card-hd-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 
@@ -243,7 +246,7 @@ main{flex:1;width:100%;padding:14px 20px 68px;max-width:1280px;margin:0 auto;pos
 .k{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;border-top:3px solid var(--c)}
 .k small{color:var(--mu);font-size:12px}.k b{display:block;font-size:22px}
 
-.sc{overflow-x:auto;max-width:100%}
+.sc{overflow-x:auto;max-width:100%;width:100%;-webkit-overflow-scrolling:touch}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{padding:7px 6px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
 th{color:var(--mu);font-weight:600;background:var(--bg);white-space:nowrap}
@@ -334,6 +337,63 @@ tr.row-new{animation:rowFlash 2.6s ease}
 #toast.ok{background:var(--ok)}
 #toast.err{background:var(--nd)}
 #toast.info{background:var(--pr)}
+
+/* Thanh lọc / tìm kiếm của tab Danh sách & Cần xử lý */
+.list-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.list-toolbar #q{flex:1;min-width:220px}
+.xl-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.xl-toolbar .xl-yr-lbl{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.xl-toolbar .xl-note{color:var(--mu);font-size:12.5px;flex:1;min-width:200px}
+.xl-toolbar #btnExportXl{margin-left:auto}
+
+/* Tối ưu hiển thị gọn gàng trên điện thoại */
+@media (max-width:680px){
+  header{padding:11px 14px;flex-direction:column;align-items:stretch;gap:10px}
+  .hd-brand{gap:10px;width:100%;align-items:center}
+  .hd-logo{height:38px;width:38px}
+  header h1{font-size:15.5px;line-height:1.3}
+  header p{font-size:11.5px;line-height:1.35;margin-top:2px}
+  .hd-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+  header a.lnk, header button.auth-btn{width:100%;justify-content:center;text-align:center;padding:8px 8px;font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+  .bar{position:static;padding:10px 14px;gap:8px;box-shadow:none}
+  .bar label.lbl-dept{flex:1 1 100%;width:100%}
+  .bar label.lbl-dept select{flex:1;min-width:0;width:100%}
+  .bar label.lbl-mo{flex:1 1 auto;min-width:0}
+  .bar label.lbl-mo select{flex:1;min-width:0}
+  .bar #reload{flex-shrink:0;white-space:nowrap;padding:6px 12px}
+  .tabs{width:100%;margin-left:0;display:flex;gap:6px;flex-wrap:wrap}
+  .tabs button{flex:1 1 calc(50% - 3px);min-width:0;padding:8px 8px;font-size:12.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs button[data-t="add"]:not(.hide){flex:1 1 100%}
+
+  main{padding:10px 12px 76px}
+  .status-bar{padding:8px 11px;font-size:12.5px}
+  .card{padding:12px;margin-bottom:12px}
+  .card h3{font-size:14.5px}
+
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .kpis .k:first-child{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;padding:10px 14px}
+  .kpis .k:first-child b{font-size:24px;line-height:1}
+  .k{padding:10px 12px}
+  .k b{font-size:20px}
+
+  .list-toolbar #fltSt{flex:1 1 0;min-width:0}
+  .list-toolbar #btnExportExcel{flex-shrink:0;order:2;padding:7px 12px;font-size:13px}
+  .list-toolbar #q{flex:1 1 100%;min-width:0;width:100%;order:3}
+
+  .xl-toolbar .xl-note{flex:1 1 100%;min-width:0;order:3;font-size:12px}
+  .xl-toolbar #btnExportXl{order:2;padding:7px 12px;font-size:13px}
+
+  .site-footer{font-size:11px;padding:8px 10px;line-height:1.35}
+  #toast{left:12px;right:12px;bottom:54px;text-align:center}
+  .modal-bg{padding:10px}
+  .modal{padding:14px}
+}
+@media (max-width:340px){
+  .hd-actions{grid-template-columns:1fr}
+  header a.lnk, header button.auth-btn{white-space:normal}
+  .tabs button{flex:1 1 100%}
+}
 </style>
 </head>
 <body>
@@ -353,8 +413,8 @@ tr.row-new{animation:rowFlash 2.6s ease}
 </header>
 
 <div class="bar">
-  <label>Phòng ban <select id="dept"></select></label>
-  <label>Tháng <select id="month"></select></label>
+  <label class="lbl-dept">Phòng ban <select id="dept"></select></label>
+  <label class="lbl-mo">Tháng <select id="month"></select></label>
   <button id="reload" title="Tải lại dữ liệu mới nhất từ Google Sheet">↻ Tải lại</button>
   <div class="tabs" id="tabs">
     <button data-t="add" class="hide">➕ Nhập công việc mới</button>
@@ -484,9 +544,9 @@ tr.row-new{animation:rowFlash 2.6s ease}
   <section id="list">
     <div class="kpis" id="kpis"></div>
     <div class="card">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
+      <div class="list-toolbar">
         <select id="fltSt"><option value="">Tất cả trạng thái</option></select>
-        <input id="q" placeholder="Tìm theo nội dung, văn bản, lãnh đạo, người thực hiện…" style="flex:1;min-width:220px">
+        <input id="q" placeholder="Tìm theo nội dung, văn bản, lãnh đạo, người thực hiện…">
         <button type="button" id="btnExportExcel" class="btn-excel" title="Xuất danh sách đang lọc ra file Excel">⬇ Xuất Excel</button>
       </div>
       <div class="sc"><table id="taskTbl"></table></div>
@@ -495,16 +555,16 @@ tr.row-new{animation:rowFlash 2.6s ease}
 
   <!-- TAB 3: CẦN XỬ LÝ -->
   <section id="xl" class="hide">
-    <div class="card" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-      <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600">Năm
+    <div class="card xl-toolbar">
+      <label class="xl-yr-lbl">Năm
         <select id="xlYear">
           <option value="">Tất cả các năm</option>
           <option value="2026">2026</option>
           <option value="2027">2027</option>
         </select>
       </label>
-      <span style="color:var(--mu);font-size:12.5px">Tổng hợp công việc chưa hoàn thành, sắp đến hạn và quá hạn cần cập nhật trạng thái</span>
-      <button type="button" id="btnExportXl" class="btn-excel" style="margin-left:auto" title="Xuất toàn bộ danh sách cần xử lý ra file Excel">⬇ Xuất Excel</button>
+      <span class="xl-note">Tổng hợp công việc chưa hoàn thành, sắp đến hạn và quá hạn cần cập nhật trạng thái</span>
+      <button type="button" id="btnExportXl" class="btn-excel" title="Xuất toàn bộ danh sách cần xử lý ra file Excel">⬇ Xuất Excel</button>
     </div>
     <div class="card">
       <h3 id="xlAh"></h3>
