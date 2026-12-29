@@ -23,7 +23,7 @@ header a.lnk:hover, header button.auth-btn:hover{background:rgba(255,255,255,.26
 header button.auth-btn.is-admin{background:#e6f6ec;color:#14532d;border-color:#9ad9b4}
 header button.auth-btn.is-admin:hover{background:#d0f0dc}
 
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:1000;box-shadow:0 2px 4px rgba(0,0,0,.05);flex-shrink:0;width:100%;max-width:100%}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:1000;box-shadow:0 2px 4px rgba(0,0,0,.05);flex-shrink:0;width:100%;max-width:100%}
 .bar label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:13.5px}
 select,input,textarea,button{padding:6px 10px;border:1px solid var(--bd2);border-radius:8px;background:var(--card);color:var(--tx);font:inherit}
 select:focus,input:focus,textarea:focus{outline:none;border-color:var(--pr);box-shadow:0 0 0 2px rgba(30,79,163,.12)}
@@ -356,12 +356,14 @@ tr.row-new{animation:rowFlash 2.6s ease}
   .hd-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
   header a.lnk, header button.auth-btn{width:100%;justify-content:center;text-align:center;padding:8px 8px;font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis}
 
-  .bar{position:static;padding:10px 14px;gap:8px;box-shadow:none}
+  .bar{position:static;padding:10px 14px;gap:8px 6px;box-shadow:none}
   .bar label.lbl-dept{flex:1 1 100%;width:100%}
   .bar label.lbl-dept select{flex:1;min-width:0;width:100%}
-  .bar label.lbl-mo{flex:1 1 auto;min-width:0}
-  .bar label.lbl-mo select{flex:1;min-width:0}
-  .bar #reload{flex-shrink:0;white-space:nowrap;padding:6px 12px}
+  .bar label.lbl-mo{flex:1 1 0;min-width:118px;gap:4px;font-size:12.5px}
+  .bar label.lbl-mo select{flex:1;min-width:0;padding:6px 6px;font-size:12.5px}
+  .bar label.lbl-yr{flex:0 0 auto;gap:4px;font-size:12.5px}
+  .bar label.lbl-yr select{padding:6px 6px;font-size:12.5px}
+  .bar #reload{flex-shrink:0;white-space:nowrap;padding:6px 9px;font-size:12.5px}
   .tabs{width:100%;margin-left:0;display:flex;gap:6px;flex-wrap:wrap}
   .tabs button{flex:1 1 calc(50% - 3px);min-width:0;padding:8px 8px;font-size:12.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tabs button[data-t="add"]:not(.hide){flex:1 1 100%}
@@ -415,6 +417,7 @@ tr.row-new{animation:rowFlash 2.6s ease}
 <div class="bar">
   <label class="lbl-dept">Phòng ban <select id="dept"></select></label>
   <label class="lbl-mo">Tháng <select id="month"></select></label>
+  <label class="lbl-yr">Năm <select id="year"></select></label>
   <button id="reload" title="Tải lại dữ liệu mới nhất từ Google Sheet">↻ Tải lại</button>
   <div class="tabs" id="tabs">
     <button data-t="add" class="hide">➕ Nhập công việc mới</button>
@@ -778,6 +781,9 @@ const SHEET_ID = "1RvTSYb_6jv9vCVjSKv_NrQ3eBeX0cwpVy76eZhPeqlY";
 const API_URL  = "https://script.google.com/macros/s/AKfycbx2znqxcdguovjDAg8OLYjdO7lCNXbOqFjTOq8JnCzEQPfzfr88DEDZbb1MBDQePoneqg/exec";
 const MAX_FILE_MB = 15;
 const CURRENT_YEAR = new Date().getFullYear();
+const FILTER_YEARS = [2025, 2026, 2027, 2028];
+if (!FILTER_YEARS.includes(CURRENT_YEAR)) FILTER_YEARS.push(CURRENT_YEAR);
+FILTER_YEARS.sort((a, b) => a - b);
 const LOCAL_CACHE_KEY = "dongngac_input_cache_v4";
 const LOCAL_CACHE_TTL = 24 * 60 * 60 * 1000; // 24 giờ hiển thị tức thì, luôn đồng bộ ngầm bản mới nhất
 
@@ -944,6 +950,11 @@ function getRowYear(x) {
   const yrNum = parseInt(String(x.yr ?? "").trim(), 10);
   if (yrNum >= 2000 && yrNum <= 2100) return yrNum;
   return parseYearFromStr(x.ng) || parseYearFromStr(x.due) || 0;
+}
+function getSelectedYear() {
+  const sel = el("year");
+  const v = sel ? parseInt(sel.value, 10) : NaN;
+  return (!isNaN(v) && v >= 2000 && v <= 2100) ? v : CURRENT_YEAR;
 }
 
 function setSaveBtnState(btn, saving, label) {
@@ -1263,7 +1274,8 @@ function updateStatus() {
     const xlLbl = xlY ? `năm <b>${esc(xlY)}</b>` : `<b>tất cả các năm</b>`;
     el("statusText").innerHTML = `Đang xem: <b>${esc(d)}</b> · Cần xử lý (${xlLbl}) · Đồng bộ lúc: ${ts}`;
   } else {
-    const mText = m ? `Tháng ${m}/${CURRENT_YEAR}` : `Tất cả các tháng năm ${CURRENT_YEAR}`;
+    const y = getSelectedYear();
+    const mText = m ? `Tháng ${m}/${y}` : `Tất cả các tháng năm ${y}`;
     el("statusText").innerHTML = `Đang xem: <b>${esc(d)}</b> · <b>${mText}</b> · Đồng bộ lúc: ${ts}`;
   }
   el("statusBar").classList.remove("hide");
@@ -1280,6 +1292,7 @@ function fillSelects() {
     return `<option value="${mv}">Tháng ${mv}</option>`;
   }).join("");
   el("month").innerHTML = '<option value="">Tất cả các tháng</option>' + moDescHtml;
+  el("year").innerHTML = FILTER_YEARS.map(y => `<option value="${y}">${y}</option>`).join("");
 
   const moAscHtml = Array.from({length: 12}, (_, i) => `<option value="${i+1}">Tháng ${i+1}</option>`).join("");
   el("f_mo").innerHTML = moAscHtml;
@@ -1306,6 +1319,7 @@ function fillSelects() {
   const curM = new Date().getMonth() + 1;
   const curW = getCurrentWeek();
   el("month").value = String(curM);
+  el("year").value = String(CURRENT_YEAR);
   el("f_ng").value = todayVn();
   el("f_mo").value = String(curM);
   el("f_wk").value = String(curW);
@@ -1478,11 +1492,12 @@ function getFilteredList() {
   const d = el("dept").value;
   const mVal = el("month").value;
   const m = mVal ? +mVal : 0;
+  const y = getSelectedYear();
   const s = el("fltSt").value;
   const q = el("q").value.trim().toLowerCase();
 
   const base = ROWS.filter(x =>
-    getRowYear(x) === CURRENT_YEAR &&
+    getRowYear(x) === y &&
     (!m || x.m == m) &&
     (!d || x.d === d)
   );
@@ -1493,18 +1508,18 @@ function getFilteredList() {
     )
     .sort((a, b) => (b.m - a.m) || (b.w - a.w) || ((b.r || 0) - (a.r || 0)));
 
-  return { base, rs, d, m, s };
+  return { base, rs, d, m, y, s };
 }
 
 function exportListExcel() {
-  const { rs, d, m, s } = getFilteredList();
+  const { rs, d, m, y, s } = getFilteredList();
   if (!rs.length) {
     toast("Không có dữ liệu công việc phù hợp để xuất Excel!", "err");
     return;
   }
 
   const deptLabel = d || "Toan_phuong";
-  const moLabel = m ? `T${m}_${CURRENT_YEAR}` : `Tat_ca_thang_${CURRENT_YEAR}`;
+  const moLabel = m ? `T${m}_${y}` : `Tat_ca_thang_${y}`;
   const stLabel = s === "" ? "Tat_ca_trang_thai" : ST[+s][0];
   const fileBase = `Cong_viec_${slug(deptLabel)}_${moLabel}_${slug(stLabel)}`;
 
@@ -1563,11 +1578,11 @@ function exportListExcel() {
 }
 
 function renderList() {
-  const { base, rs, m } = getFilteredList();
+  const { base, rs, m, y } = getFilteredList();
   const counts = [0, 0, 0, 0];
   base.forEach(x => { if (counts[x.st] !== undefined) counts[x.st]++; });
   el("kpis").innerHTML =
-    `<div class="k" style="--c:var(--pr)"><small>${m ? `Tổng tháng ${m}/${CURRENT_YEAR}` : `Tổng năm ${CURRENT_YEAR}`}</small><b>${base.length}</b></div>` +
+    `<div class="k" style="--c:var(--pr)"><small>${m ? `Tổng tháng ${m}/${y}` : `Tổng năm ${y}`}</small><b>${base.length}</b></div>` +
     ST.map((x, i) => `<div class="k" style="--c:${x[1]}"><small>${x[0]}</small><b>${counts[i]}</b></div>`).join("");
 
   el("taskTbl").innerHTML =
@@ -1600,7 +1615,7 @@ function renderList() {
           </div>
         </td>
       </tr>`;
-    }).join("") || `<tr><td colspan="9" class="c" style="color:var(--mu);padding:18px">Chưa có công việc nào năm ${CURRENT_YEAR} trong bộ lọc hiện tại</td></tr>`) +
+    }).join("") || `<tr><td colspan="9" class="c" style="color:var(--mu);padding:18px">Chưa có công việc nào năm ${y} trong bộ lọc hiện tại</td></tr>`) +
     `</tbody>`;
 
   if (lastNewKey) {
@@ -1859,6 +1874,9 @@ el("addForm").onsubmit = async e => {
     el("f_file").onchange();
 
     el("dept").value = dept;
+    if (el("year") && FILTER_YEARS.includes(yr)) {
+      el("year").value = String(yr);
+    }
     if (el("month").value !== "" && +el("month").value !== m) {
       el("month").value = String(m);
     }
@@ -1874,8 +1892,9 @@ el("addForm").onsubmit = async e => {
     window.scrollTo({ top: 0, behavior: "smooth" });
 
     const extraMsg = res.fileName ? ` · Đã lưu tệp "${res.fileName}"` : "";
-    if (yr !== CURRENT_YEAR) {
-      toast(`Đã lưu vào ${dept} (năm ${yr} – ẩn khỏi danh sách năm ${CURRENT_YEAR})${extraMsg}`, "info");
+    const activeY = getSelectedYear();
+    if (yr !== activeY) {
+      toast(`Đã lưu vào ${dept} (năm ${yr} – ẩn khỏi danh sách năm ${activeY})${extraMsg}`, "info");
     } else {
       toast(`Đã lưu công việc vào ${dept}${extraMsg} ✓`, "ok");
     }
@@ -2153,6 +2172,9 @@ el("editForm").onsubmit = async e => {
     saveLocalCache(ROWS);
     el("dept").value = finalDept;
     el("f_dept").value = finalDept;
+    if (el("year") && FILTER_YEARS.includes(updatedYr)) {
+      el("year").value = String(updatedYr);
+    }
     lastNewKey = `${finalDept}__${finalRow}`;
     renderRecent();
     renderList();
@@ -2225,6 +2247,10 @@ function init() {
   };
   el("month").onchange = () => {
     if (el("month").value) el("f_mo").value = el("month").value;
+    renderList();
+    updateStatus();
+  };
+  el("year").onchange = () => {
     renderList();
     updateStatus();
   };
