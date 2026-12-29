@@ -23,8 +23,9 @@ header a.lnk:hover, header button.auth-btn:hover{background:rgba(255,255,255,.26
 header button.auth-btn.is-admin{background:#e6f6ec;color:#14532d;border-color:#9ad9b4}
 header button.auth-btn.is-admin:hover{background:#d0f0dc}
 
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:1000;box-shadow:0 2px 4px rgba(0,0,0,.05);flex-shrink:0;width:100%;max-width:100%}
-.bar label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:13.5px}
+.bar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:9px 16px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:1000;box-shadow:0 2px 4px rgba(0,0,0,.05);flex-shrink:0;width:100%;max-width:100%}
+.bar label{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:13px}
+.bar label.lbl-dept select{max-width:205px}
 select,input,textarea,button{padding:6px 10px;border:1px solid var(--bd2);border-radius:8px;background:var(--card);color:var(--tx);font:inherit}
 select:focus,input:focus,textarea:focus{outline:none;border-color:var(--pr);box-shadow:0 0 0 2px rgba(30,79,163,.12)}
 textarea{resize:vertical;min-height:58px;width:100%}
@@ -149,17 +150,17 @@ button{cursor:pointer}
 /* Tab Cần xử lý: chip đếm phòng & bảng 9 cột đồng bộ với Danh sách & Cập nhật */
 .chip{display:inline-block;padding:3px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--bd);margin:0 6px 8px 0;font-size:12px;color:var(--tx)}
 .xl-tbl{table-layout:fixed;width:100%;font-size:12.5px}
-.xl-tbl th,.xl-tbl td{padding:7px 5px;overflow-wrap:break-word;word-wrap:break-word}
-.xl-tbl th:nth-child(1),.xl-tbl td:nth-child(1){width:9.5%}
-.xl-tbl th:nth-child(2),.xl-tbl td:nth-child(2){width:7.5%;text-align:center;white-space:nowrap}
-.xl-tbl th:nth-child(3),.xl-tbl td:nth-child(3){width:22.5%}
-.xl-tbl th:nth-child(4),.xl-tbl td:nth-child(4){width:13%}
-.xl-tbl th:nth-child(5),.xl-tbl td:nth-child(5){width:10%}
+.xl-tbl th,.xl-tbl td{padding:8px 6px;overflow-wrap:break-word;word-wrap:break-word}
+.xl-tbl th:nth-child(1),.xl-tbl td:nth-child(1){width:10.5%}
+.xl-tbl th:nth-child(2),.xl-tbl td:nth-child(2){width:9%;text-align:center;white-space:nowrap}
+.xl-tbl th:nth-child(3),.xl-tbl td:nth-child(3){width:21%}
+.xl-tbl th:nth-child(4),.xl-tbl td:nth-child(4){width:12%}
+.xl-tbl th:nth-child(5),.xl-tbl td:nth-child(5){width:9.5%}
 .xl-tbl th:nth-child(6),.xl-tbl td:nth-child(6){width:7.5%;text-align:center;white-space:nowrap}
 .xl-tbl th:nth-child(7),.xl-tbl td:nth-child(7){width:7.5%;text-align:center;white-space:nowrap}
-.xl-tbl th:nth-child(8),.xl-tbl td:nth-child(8){width:10.5%}
+.xl-tbl th:nth-child(8),.xl-tbl td:nth-child(8){width:11%}
 .xl-tbl th:nth-child(9),.xl-tbl td:nth-child(9){width:12%;text-align:center}
-@media (max-width:980px){.xl-tbl{min-width:960px}}
+@media (max-width:1020px){.xl-tbl{min-width:1020px}}
 
 /* Chừa khoảng trống đáy để không bị Footer cố định che mất dòng cuối */
 main{flex:1 0 auto;width:100%;min-width:0;padding:14px 20px 68px;max-width:1280px;margin:0 auto;position:relative;min-height:60vh}
@@ -174,9 +175,13 @@ main{flex:1 0 auto;width:100%;min-width:0;padding:14px 20px 68px;max-width:1280p
   #loadingOverlay p{color:#97a1b5}
 }
 
-.status-bar{margin-bottom:12px;padding:8px 14px;background:#fff3e0;border-left:4px solid #ff9800;border-radius:4px;font-size:13px;color:#333;display:flex;align-items:flex-start;flex-wrap:nowrap;gap:8px;line-height:1.4}
-.status-bar span.dot{color:#ff9800;font-size:14px;line-height:1.4;flex-shrink:0}
+.status-bar{margin-bottom:12px;padding:8px 14px;background:#fff7e6;border:1px solid #f7dfad;border-left:4px solid #f59e0b;border-radius:8px;font-size:13px;color:#334155;display:flex;align-items:flex-start;flex-wrap:nowrap;gap:8px;line-height:1.4}
+.status-bar span.dot{color:#f59e0b;font-size:13px;line-height:1.45;flex-shrink:0}
 #statusText{flex:1;min-width:0;overflow-wrap:break-word}
+@media (prefers-color-scheme:dark){
+  .status-bar{background:rgba(245,158,11,.13);border-color:rgba(245,158,11,.28);border-left-color:#fbbf24;color:#fef3c7}
+  .status-bar span.dot{color:#fbbf24}
+}
 .note{border-radius:8px;padding:9px 12px;font-size:13px;margin-bottom:12px;background:#fff7e0;color:#6b5200;border:1px solid #f1dc9a}
 .note.ok{background:#e6f6ec;color:#1d5c37;border-color:#b6e2c5}
 .note.err{background:#fdecec;color:#8a1c17;border-color:#f5bcbc}
@@ -246,7 +251,7 @@ main{flex:1 0 auto;width:100%;min-width:0;padding:14px 20px 68px;max-width:1280p
 .k{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;border-top:3px solid var(--c)}
 .k small{color:var(--mu);font-size:12px}.k b{display:block;font-size:22px}
 
-.sc{overflow-x:auto;max-width:100%;width:100%;-webkit-overflow-scrolling:touch}
+.sc{overflow-x:auto;max-width:100%;width:100%;-webkit-overflow-scrolling:touch;position:relative;isolation:isolate}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{padding:7px 6px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
 th{color:var(--mu);font-weight:600;background:var(--bg);white-space:nowrap}
@@ -254,17 +259,17 @@ td.c,th.c{text-align:center}
 
 /* Bảng Danh sách & Cập nhật (9 cột, vừa khít khung hiển thị) */
 #taskTbl{table-layout:fixed;width:100%;font-size:12.5px}
-#taskTbl th,#taskTbl td{padding:7px 5px;overflow-wrap:break-word;word-wrap:break-word}
-#taskTbl th:nth-child(1),#taskTbl td:nth-child(1){width:9.5%}
-#taskTbl th:nth-child(2),#taskTbl td:nth-child(2){width:7.5%;text-align:center;white-space:nowrap}
-#taskTbl th:nth-child(3),#taskTbl td:nth-child(3){width:22.5%}
-#taskTbl th:nth-child(4),#taskTbl td:nth-child(4){width:13%}
-#taskTbl th:nth-child(5),#taskTbl td:nth-child(5){width:10%}
+#taskTbl th,#taskTbl td{padding:8px 6px;overflow-wrap:break-word;word-wrap:break-word}
+#taskTbl th:nth-child(1),#taskTbl td:nth-child(1){width:10.5%}
+#taskTbl th:nth-child(2),#taskTbl td:nth-child(2){width:9%;text-align:center;white-space:nowrap}
+#taskTbl th:nth-child(3),#taskTbl td:nth-child(3){width:21%}
+#taskTbl th:nth-child(4),#taskTbl td:nth-child(4){width:12%}
+#taskTbl th:nth-child(5),#taskTbl td:nth-child(5){width:9.5%}
 #taskTbl th:nth-child(6),#taskTbl td:nth-child(6){width:7.5%;text-align:center;white-space:nowrap}
 #taskTbl th:nth-child(7),#taskTbl td:nth-child(7){width:7.5%;text-align:center;white-space:nowrap}
-#taskTbl th:nth-child(8),#taskTbl td:nth-child(8){width:10.5%}
+#taskTbl th:nth-child(8),#taskTbl td:nth-child(8){width:11%}
 #taskTbl th:nth-child(9),#taskTbl td:nth-child(9){width:12%;text-align:center}
-@media (max-width:980px){#taskTbl{min-width:960px}}
+@media (max-width:1020px){#taskTbl{min-width:1020px}}
 
 /* Hiệu ứng hàng mới lưu & hàng đang xoá */
 tr.row-deleting{opacity:.42;pointer-events:none;background:#fdf2f2}
@@ -339,62 +344,247 @@ tr.row-new{animation:rowFlash 2.6s ease}
 #toast.info{background:var(--pr)}
 
 /* Thanh lọc / tìm kiếm của tab Danh sách & Cần xử lý */
-.list-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
-.list-toolbar #q{flex:1;min-width:220px}
-.xl-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.list-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
+.list-toolbar #q{flex:1;min-width:200px}
+.xl-toolbar{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center}
 .xl-toolbar .xl-yr-lbl{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
 .xl-toolbar .xl-note{color:var(--mu);font-size:12.5px;flex:1;min-width:200px}
 .xl-toolbar #btnExportXl{margin-left:auto}
 
-/* Tối ưu hiển thị gọn gàng trên điện thoại */
-@media (max-width:680px){
-  header{padding:11px 14px;flex-direction:column;align-items:stretch;gap:10px}
-  .hd-brand{gap:10px;width:100%;align-items:center}
-  .hd-logo{height:38px;width:38px}
-  header h1{font-size:15.5px;line-height:1.3}
-  header p{font-size:11.5px;line-height:1.35;margin-top:2px}
-  .hd-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
-  header a.lnk, header button.auth-btn{width:100%;justify-content:center;text-align:center;padding:8px 8px;font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* Thanh tiện ích ghim bảng linh hoạt + gợi ý vuốt ngang */
+.tbl-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px;font-size:12px}
+.swipe-hint{color:var(--mu);font-size:11.5px;line-height:1.3}
+.freeze-ctrl{display:inline-flex;align-items:center;gap:5px;color:var(--mu);font-weight:600;font-size:12px;margin-left:auto;white-space:nowrap}
+.freeze-ctrl select{padding:4px 8px;font-size:12px;font-weight:600;border-radius:7px;background:var(--bg);border-color:var(--bd2);color:var(--tx)}
 
-  .bar{position:static;padding:10px 14px;gap:8px 6px;box-shadow:none}
-  .bar label.lbl-dept{flex:1 1 100%;width:100%}
-  .bar label.lbl-dept select{flex:1;min-width:0;width:100%}
-  .bar label.lbl-mo{flex:1 1 0;min-width:118px;gap:4px;font-size:12.5px}
-  .bar label.lbl-mo select{flex:1;min-width:0;padding:6px 6px;font-size:12.5px}
-  .bar label.lbl-yr{flex:0 0 auto;gap:4px;font-size:12.5px}
-  .bar label.lbl-yr select{padding:6px 6px;font-size:12.5px}
-  .bar #reload{flex-shrink:0;white-space:nowrap;padding:6px 9px;font-size:12.5px}
-  .tabs{width:100%;margin-left:0;display:flex;gap:6px;flex-wrap:wrap}
+/* Hệ thống Freeze Panes linh hoạt (4 chế độ: both / head / col / none) */
+.sc.freeze-head,
+.sc.freeze-both{
+  max-height:clamp(340px, 68vh, 760px);
+  overflow:auto;
+  border:1px solid var(--bd);
+  border-radius:8px;
+  overscroll-behavior:contain;
+}
+.sc.freeze-col,
+.sc.freeze-head,
+.sc.freeze-both{
+  border-radius:8px;
+}
+.sc.freeze-col table,
+.sc.freeze-head table,
+.sc.freeze-both table{
+  border-collapse:separate;
+  border-spacing:0;
+}
+.sc.freeze-head thead th,
+.sc.freeze-both thead th{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:var(--bg);
+  box-shadow:inset 0 -1.5px 0 var(--bd2);
+}
+.sc.freeze-col th:first-child,
+.sc.freeze-col td:first-child,
+.sc.freeze-both th:first-child,
+.sc.freeze-both td:first-child{
+  position:sticky;
+  left:0;
+  z-index:15;
+  background:var(--card);
+  box-shadow:2px 0 6px -2px rgba(15,23,42,.16), inset -1px 0 0 var(--bd);
+}
+.sc.freeze-col thead th:first-child,
+.sc.freeze-both thead th:first-child{
+  z-index:30;
+  background:var(--bg);
+  box-shadow:2px 0 6px -2px rgba(15,23,42,.18), inset -1px 0 0 var(--bd), inset 0 -1.5px 0 var(--bd2);
+}
+.sc.freeze-col tbody tr:hover td:first-child,
+.sc.freeze-both tbody tr:hover td:first-child{
+  background:var(--bg);
+}
+.sc.freeze-col tbody tr.row-deleting td:first-child,
+.sc.freeze-both tbody tr.row-deleting td:first-child{
+  background:#fdf2f2;
+}
+.sc.freeze-col tbody tr.row-new td:first-child,
+.sc.freeze-both tbody tr.row-new td:first-child{
+  animation:rowFlashSticky 2.6s ease;
+}
+@keyframes rowFlashSticky{
+  0%{background:#d4f4e0}
+  70%{background:#eefbf3}
+  100%{background:var(--card)}
+}
+@media (prefers-color-scheme:dark){
+  .sc.freeze-col th:first-child,
+  .sc.freeze-col td:first-child,
+  .sc.freeze-both th:first-child,
+  .sc.freeze-both td:first-child{
+    box-shadow:3px 0 8px -2px rgba(0,0,0,.52), inset -1px 0 0 var(--bd2);
+  }
+  .sc.freeze-col thead th:first-child,
+  .sc.freeze-both thead th:first-child{
+    box-shadow:3px 0 8px -2px rgba(0,0,0,.55), inset -1px 0 0 var(--bd2), inset 0 -1.5px 0 var(--bd2);
+  }
+  .sc.freeze-col tbody tr.row-deleting td:first-child,
+  .sc.freeze-both tbody tr.row-deleting td:first-child{
+    background:#362023;
+  }
+  @keyframes rowFlashSticky{
+    0%{background:#1f4e37}
+    70%{background:#1d352a}
+    100%{background:var(--card)}
+  }
+}
+
+/* Chế độ ghim cho bảng rỗng / colspan full */
+.sc.freeze-col td[colspan]:first-child,
+.sc.freeze-both td[colspan]:first-child{
+  position:static;
+  box-shadow:none;
+}
+
+/* Thanh ghim nổi gọn nhẹ trên điện thoại khi cuộn qua bộ lọc (không gây giật layout) */
+.float-bar{display:none}
+
+/* Tinh gọn thanh menu desktop khi màn hình hơi hẹp (< 1160px) */
+@media (max-width:1160px){
+  .bar{padding:9px 14px}
+  .tabs{margin-left:0}
+}
+
+/* Tối ưu bố cục cân đối & freeze panel linh hoạt trên điện thoại */
+@media (max-width:680px){
+  header{padding:9px 12px;flex-direction:column;align-items:stretch;gap:8px}
+  .hd-brand{gap:9px;width:100%;align-items:center}
+  .hd-logo{height:34px;width:34px}
+  header h1{font-size:clamp(12.2px, 3.45vw, 15.5px);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-0.01em}
+  header p{font-size:clamp(9.8px, 2.62vw, 11.5px);line-height:1.25;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hd-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%}
+  header a.lnk, header button.auth-btn{width:100%;justify-content:center;text-align:center;padding:7px 8px;font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+  .bar{position:static;padding:9px 12px;gap:7px 6px;box-shadow:none}
+  .bar label.lbl-dept{flex:1 1 100%;width:100%;gap:6px;font-size:13px}
+  .bar label.lbl-dept select{flex:1;min-width:0;width:100%;max-width:none;padding:6px 8px;font-size:13px}
+  .bar label.lbl-mo{flex:1.25 1 0;min-width:104px;gap:4px;font-size:12.5px}
+  .bar label.lbl-mo select{flex:1;min-width:0;width:100%;padding:6px 6px;font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
+  .bar label.lbl-yr{flex:0.78 1 0;min-width:78px;gap:4px;font-size:12.5px}
+  .bar label.lbl-yr select{flex:1;min-width:0;width:100%;padding:6px 5px;font-size:12.5px}
+  .bar #reload{flex:0 0 auto;white-space:nowrap;padding:6px 10px;font-size:12.5px}
+  .tabs{width:100%;margin-left:0;display:flex;gap:6px;flex-wrap:wrap;padding-top:2px}
   .tabs button{flex:1 1 calc(50% - 3px);min-width:0;padding:8px 8px;font-size:12.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tabs button[data-t="add"]:not(.hide){flex:1 1 100%}
 
-  main{padding:10px 12px 76px}
-  .status-bar{padding:8px 11px;font-size:12.5px}
-  .card{padding:12px;margin-bottom:12px}
-  .card h3{font-size:14.5px}
+  /* Thanh ghim nổi tự động trượt xuống khi cuộn trên điện thoại */
+  .float-bar{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:950;
+    padding:7px 10px 8px;
+    background:rgba(255,255,255,.96);
+    border-bottom:1px solid var(--bd2);
+    box-shadow:0 4px 16px rgba(15,23,42,.16);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    transform:translateY(-110%);
+    opacity:0;
+    pointer-events:none;
+    transition:transform .22s cubic-bezier(.22,.61,.36,1), opacity .18s ease;
+  }
+  .float-bar.show{
+    transform:translateY(0);
+    opacity:1;
+    pointer-events:auto;
+  }
 
-  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .kpis .k:first-child{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;padding:10px 14px}
-  .kpis .k:first-child b{font-size:24px;line-height:1}
-  .k{padding:10px 12px}
+  .fb-top{display:flex;align-items:center;gap:6px;min-width:0}
+  .fb-chip{
+    flex:1;min-width:0;
+    font-size:11.5px;font-weight:600;color:var(--tx);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    background:var(--bg);border:1px solid var(--bd);border-radius:7px;
+    padding:4px 8px;
+  }
+  .fb-btn{
+    flex-shrink:0;padding:4px 8px;font-size:11.5px;font-weight:600;
+    border-radius:7px;border:1px solid var(--bd2);background:var(--card);color:var(--tx);
+    white-space:nowrap;line-height:1.3;
+  }
+  .fb-tabs{display:flex;gap:5px}
+  .fb-tabs button{
+    flex:1;min-width:0;padding:5px 6px;font-size:11.5px;font-weight:600;
+    border-radius:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .fb-tabs button[data-fb-t="add"]{background:#fdf0ef;color:#c93b33;border-color:#f6d0cd}
+  .fb-tabs button[data-fb-t="add"].on{background:#f8cbc7;color:#991f18;border-color:#e58e88}
+  .fb-tabs button[data-fb-t="list"]{background:#eef4ff;color:#1e4fa3;border-color:#ccddfb}
+  .fb-tabs button[data-fb-t="list"].on{background:#cfe0fd;color:#14387a;border-color:#84aef6}
+  .fb-tabs button[data-fb-t="xl"]{background:#fff7e6;color:#b45309;border-color:#fbd89d}
+  .fb-tabs button[data-fb-t="xl"].on{background:#fde2b2;color:#78350f;border-color:#f0b454}
+
+
+  main{padding:9px 10px 76px}
+  .status-bar{padding:7px 10px;font-size:12px;margin-bottom:10px}
+  .card{padding:11px;margin-bottom:11px}
+  .card h3{font-size:14px;margin-bottom:9px}
+
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px}
+  .kpis .k:first-child{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;padding:9px 13px}
+  .kpis .k:first-child b{font-size:23px;line-height:1}
+  .k{padding:9px 11px}
   .k b{font-size:20px}
 
+  .list-toolbar{gap:7px}
   .list-toolbar #fltSt{flex:1 1 0;min-width:0}
-  .list-toolbar #btnExportExcel{flex-shrink:0;order:2;padding:7px 12px;font-size:13px}
-  .list-toolbar #q{flex:1 1 100%;min-width:0;width:100%;order:3}
+  .list-toolbar #btnExportExcel{flex-shrink:0;order:2;padding:7px 12px;font-size:12.5px}
+  .list-toolbar #q{flex:1 1 100%;min-width:0;width:100%;order:3;font-size:13px}
 
+  .xl-toolbar .xl-yr-lbl{flex:1 1 0;min-width:0}
+  .xl-toolbar #xlYear{flex:1;min-width:0}
+  .xl-toolbar #btnExportXl{order:2;padding:7px 12px;font-size:12.5px;margin-left:0}
   .xl-toolbar .xl-note{flex:1 1 100%;min-width:0;order:3;font-size:12px}
-  .xl-toolbar #btnExportXl{order:2;padding:7px 12px;font-size:13px}
+
+  .tbl-tools{gap:6px;margin-bottom:8px}
+  .swipe-hint{font-size:11px;flex:1;min-width:130px}
+  .freeze-ctrl{font-size:11.5px;gap:4px}
+  .freeze-ctrl select{font-size:11.5px;padding:4px 6px}
+
+  .sc.freeze-head,
+  .sc.freeze-both{
+    max-height:60vh;
+    max-height:60dvh;
+  }
+  #taskTbl th,#taskTbl td,
+  .xl-tbl th,.xl-tbl td{padding:7px 6px;font-size:12px}
 
   .site-footer{font-size:11px;padding:8px 10px;line-height:1.35}
   #toast{left:12px;right:12px;bottom:54px;text-align:center}
   .modal-bg{padding:10px}
   .modal{padding:14px}
 }
-@media (max-width:340px){
+@media (max-width:345px){
+  header h1, header p{white-space:normal}
   .hd-actions{grid-template-columns:1fr}
   header a.lnk, header button.auth-btn{white-space:normal}
   .tabs button{flex:1 1 100%}
+  .bar label.lbl-mo{flex:1 1 100%}
+  .bar label.lbl-yr{flex:1 1 0}
+}
+
+@media (prefers-color-scheme:dark) and (max-width:680px){
+  .float-bar{background:rgba(27,33,48,.96);box-shadow:0 4px 18px rgba(0,0,0,.48)}
+  .fb-tabs button[data-fb-t="add"]{background:rgba(214,69,61,.15);color:#ff9b94;border-color:rgba(214,69,61,.35)}
+  .fb-tabs button[data-fb-t="add"].on{background:rgba(214,69,61,.34);color:#ffd0cc;border-color:#e5736c}
+  .fb-tabs button[data-fb-t="list"]{background:rgba(111,155,240,.15);color:#98bcff;border-color:rgba(111,155,240,.35)}
+  .fb-tabs button[data-fb-t="list"].on{background:rgba(111,155,240,.34);color:#d7e6ff;border-color:#6f9bf0}
+  .fb-tabs button[data-fb-t="xl"]{background:rgba(245,158,11,.15);color:#fcd34d;border-color:rgba(245,158,11,.35)}
+  .fb-tabs button[data-fb-t="xl"].on{background:rgba(245,158,11,.34);color:#fef3c7;border-color:#fbbf24}
 }
 </style>
 </head>
@@ -423,6 +613,20 @@ tr.row-new{animation:rowFlash 2.6s ease}
     <button data-t="add" class="hide">➕ Nhập công việc mới</button>
     <button data-t="list" class="on">📋 Danh sách &amp; Cập nhật</button>
     <button data-t="xl">⚠️ Cần xử lý</button>
+  </div>
+</div>
+
+<!-- THANH GHIM NỔI LINH HOẠT TRÊN ĐIỆN THOẠI KHI CUỘN XUỐNG -->
+<div id="floatBar" class="float-bar" aria-label="Điều hướng nhanh">
+  <div class="fb-top">
+    <span class="fb-chip" id="fbSummary">Toàn phường</span>
+    <button type="button" class="fb-btn" id="fbFilter" title="Lên đầu trang để đổi bộ lọc">⇅ Bộ lọc</button>
+    <button type="button" class="fb-btn" id="fbReload" title="Tải lại dữ liệu">↻</button>
+  </div>
+  <div class="fb-tabs" id="fbTabs">
+    <button type="button" data-fb-t="add" class="hide">➕ Nhập mới</button>
+    <button type="button" data-fb-t="list" class="on">📋 Danh sách</button>
+    <button type="button" data-fb-t="xl">⚠️ Cần xử lý</button>
   </div>
 </div>
 
@@ -552,7 +756,18 @@ tr.row-new{animation:rowFlash 2.6s ease}
         <input id="q" placeholder="Tìm theo nội dung, văn bản, lãnh đạo, người thực hiện…">
         <button type="button" id="btnExportExcel" class="btn-excel" title="Xuất danh sách đang lọc ra file Excel">⬇ Xuất Excel</button>
       </div>
-      <div class="sc"><table id="taskTbl"></table></div>
+      <div class="tbl-tools">
+        <span class="swipe-hint" data-swipe-hint>↔ Vuốt ngang để xem thêm cột</span>
+        <label class="freeze-ctrl">📌 Ghim bảng
+          <select id="freezeMode" data-freeze-sel>
+            <option value="both">Tiêu đề + Cột 1</option>
+            <option value="head">Chỉ tiêu đề</option>
+            <option value="col">Chỉ cột 1</option>
+            <option value="none">Tắt ghim</option>
+          </select>
+        </label>
+      </div>
+      <div class="sc freeze-both" data-freeze-sc><table id="taskTbl"></table></div>
     </div>
   </section>
 
@@ -562,25 +777,38 @@ tr.row-new{animation:rowFlash 2.6s ease}
       <label class="xl-yr-lbl">Năm
         <select id="xlYear">
           <option value="">Tất cả các năm</option>
+          <option value="2025">2025</option>
           <option value="2026">2026</option>
           <option value="2027">2027</option>
+          <option value="2028">2028</option>
         </select>
       </label>
       <span class="xl-note">Tổng hợp công việc chưa hoàn thành, sắp đến hạn và quá hạn cần cập nhật trạng thái</span>
       <button type="button" id="btnExportXl" class="btn-excel" title="Xuất toàn bộ danh sách cần xử lý ra file Excel">⬇ Xuất Excel</button>
+      <div class="tbl-tools" style="flex:1 1 100%;margin-bottom:0;margin-top:2px">
+        <span class="swipe-hint" data-swipe-hint>↔ Vuốt ngang để xem thêm cột</span>
+        <label class="freeze-ctrl">📌 Ghim bảng
+          <select id="freezeModeXl" data-freeze-sel>
+            <option value="both">Tiêu đề + Cột 1</option>
+            <option value="head">Chỉ tiêu đề</option>
+            <option value="col">Chỉ cột 1</option>
+            <option value="none">Tắt ghim</option>
+          </select>
+        </label>
+      </div>
     </div>
     <div class="card">
       <h3 id="xlAh"></h3>
       <div id="xlchips"></div>
-      <div class="sc"><table id="xlA" class="xl-tbl"></table></div>
+      <div class="sc freeze-both" data-freeze-sc><table id="xlA" class="xl-tbl"></table></div>
     </div>
     <div class="card">
       <h3 id="xlSh"></h3>
-      <div class="sc"><table id="xlS" class="xl-tbl"></table></div>
+      <div class="sc freeze-both" data-freeze-sc><table id="xlS" class="xl-tbl"></table></div>
     </div>
     <div class="card">
       <h3 id="xlQh"></h3>
-      <div class="sc"><table id="xlQ" class="xl-tbl"></table></div>
+      <div class="sc freeze-both" data-freeze-sc><table id="xlQ" class="xl-tbl"></table></div>
     </div>
   </section>
 </main>
@@ -785,6 +1013,7 @@ const FILTER_YEARS = [2025, 2026, 2027, 2028];
 if (!FILTER_YEARS.includes(CURRENT_YEAR)) FILTER_YEARS.push(CURRENT_YEAR);
 FILTER_YEARS.sort((a, b) => a - b);
 const LOCAL_CACHE_KEY = "dongngac_input_cache_v4";
+const FREEZE_MODE_KEY = "dongngac_freeze_mode_v1";
 const LOCAL_CACHE_TTL = 24 * 60 * 60 * 1000; // 24 giờ hiển thị tức thì, luôn đồng bộ ngầm bản mới nhất
 
 /* ===== TÀI KHOẢN QUẢN TRỊ ADMIN (SHA-256 + salt, đồng bộ với code.gs) ===== */
@@ -877,6 +1106,8 @@ function updateAuthUI() {
   }
   const addTabBtn = document.querySelector('#tabs button[data-t="add"]');
   if (addTabBtn) addTabBtn.classList.toggle("hide", !isAdmin);
+  const fbAddBtn = document.querySelector('#fbTabs button[data-fb-t="add"]');
+  if (fbAddBtn) fbAddBtn.classList.toggle("hide", !isAdmin);
   if (!isAdmin && !el("add").classList.contains("hide")) switchTab("list");
 }
 
@@ -1036,6 +1267,7 @@ function switchTab(tabCode) {
     return;
   }
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === tabCode));
+  document.querySelectorAll("#fbTabs button").forEach(b => b.classList.toggle("on", b.dataset.fbT === tabCode));
   ["add", "list", "xl"].forEach(id => el(id).classList.toggle("hide", id !== tabCode));
   if (tabCode !== "add") closeVnCal();
   if (tabCode === "xl") renderXl();
@@ -1279,6 +1511,84 @@ function updateStatus() {
     el("statusText").innerHTML = `Đang xem: <b>${esc(d)}</b> · <b>${mText}</b> · Đồng bộ lúc: ${ts}`;
   }
   el("statusBar").classList.remove("hide");
+  const fbSum = el("fbSummary");
+  if (fbSum) {
+    if (tabCode === "xl") {
+      const xlY = el("xlYear") ? el("xlYear").value : "";
+      fbSum.textContent = `${d} · Cần xử lý${xlY ? " " + xlY : ""}`;
+    } else if (tabCode === "add") {
+      fbSum.textContent = "Nhập công việc mới";
+    } else {
+      const y = getSelectedYear();
+      fbSum.textContent = `${d} · ${m ? "T" + m + "/" + y : "Năm " + y}`;
+    }
+  }
+}
+
+/* ==================== FREEZE PANEL LINH HOẠT & THANH GHIM NỔI ĐIỆN THOẠI ==================== */
+function getSavedFreezeMode() {
+  try {
+    const v = localStorage.getItem(FREEZE_MODE_KEY);
+    if (["both", "head", "col", "none"].includes(v)) return v;
+  } catch (e) {}
+  return "both";
+}
+
+function applyFreezeMode(mode) {
+  const valid = ["both", "head", "col", "none"].includes(mode) ? mode : "both";
+  try { localStorage.setItem(FREEZE_MODE_KEY, valid); } catch (e) {}
+  document.querySelectorAll("[data-freeze-sel]").forEach(sel => {
+    if (sel.value !== valid) sel.value = valid;
+  });
+  document.querySelectorAll("[data-freeze-sc]").forEach(box => {
+    box.classList.remove("freeze-both", "freeze-head", "freeze-col", "freeze-none");
+    box.classList.add("freeze-" + valid);
+  });
+  const hintMap = {
+    both: "↔ Vuốt ngang/dọc · đã ghim tiêu đề & cột Phòng ban",
+    head: "↔ Vuốt ngang/dọc · đang ghim dòng tiêu đề",
+    col: "↔ Vuốt ngang · đang ghim cột Phòng ban",
+    none: "↔ Vuốt ngang để xem thêm cột · đã tắt ghim"
+  };
+  document.querySelectorAll("[data-swipe-hint]").forEach(sp => {
+    sp.textContent = hintMap[valid];
+  });
+}
+
+function setupFloatBar() {
+  const bar = document.querySelector(".bar");
+  const fb = el("floatBar");
+  if (!bar || !fb) return;
+
+  const updateFloat = () => {
+    if (window.innerWidth > 680) {
+      fb.classList.remove("show");
+      return;
+    }
+    const rect = bar.getBoundingClientRect();
+    fb.classList.toggle("show", rect.bottom < 0);
+  };
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => {
+      if (window.innerWidth > 680) { fb.classList.remove("show"); return; }
+      const entry = entries[0];
+      const show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      fb.classList.toggle("show", show);
+    }, { threshold: 0 });
+    io.observe(bar);
+  }
+  window.addEventListener("scroll", updateFloat, { passive: true });
+  window.addEventListener("resize", updateFloat, { passive: true });
+
+  el("fbFilter").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  el("fbReload").onclick = () => fetchRows(true, false);
+  el("fbTabs").onclick = e => {
+    const btn = e.target.closest("button[data-fb-t]");
+    if (!btn) return;
+    switchTab(btn.dataset.fbT);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 }
 
 function fillSelects() {
@@ -2260,6 +2570,12 @@ function init() {
   el("xlYear").onchange = () => { renderXl(); updateStatus(); };
   el("btnExportXl").onclick = exportXlExcel;
   el("reload").onclick = () => fetchRows(true, false);
+
+  document.querySelectorAll("[data-freeze-sel]").forEach(sel => {
+    sel.onchange = () => applyFreezeMode(sel.value);
+  });
+  applyFreezeMode(getSavedFreezeMode());
+  setupFloatBar();
 
   el("tabs").onclick = e => {
     const t = e.target.dataset.t;
