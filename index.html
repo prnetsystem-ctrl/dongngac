@@ -346,8 +346,7 @@ tr.row-new{animation:rowFlash 2.6s ease}
 .xl-toolbar .xl-note{color:var(--mu);font-size:12.5px;flex:1;min-width:200px}
 .xl-toolbar #btnExportXl{margin-left:auto}
 
-/* Ẩn hoàn toàn các thành phần chỉ dành cho điện thoại trên giao diện desktop */
-.tbl-tools{display:none}
+/* Ẩn hoàn toàn thanh ghim nổi chỉ dành cho điện thoại trên giao diện desktop */
 .float-bar{display:none}
 
 /* Tối ưu bố cục cân đối & freeze panel linh hoạt CHỈ trên điện thoại (≤ 680px) */
@@ -432,7 +431,7 @@ tr.row-new{animation:rowFlash 2.6s ease}
   .k{padding:9px 11px}
   .k b{font-size:20px}
 
-  .list-toolbar{gap:7px;margin-bottom:8px}
+  .list-toolbar{gap:7px;margin-bottom:10px}
   .list-toolbar #fltSt{flex:1 1 0;min-width:0}
   .list-toolbar #btnExportExcel{flex-shrink:0;order:2;padding:7px 12px;font-size:12.5px}
   .list-toolbar #q{flex:1 1 100%;min-width:0;width:100%;order:3;font-size:13px}
@@ -443,13 +442,7 @@ tr.row-new{animation:rowFlash 2.6s ease}
   .xl-toolbar #btnExportXl{order:2;padding:7px 12px;font-size:12.5px;margin-left:0}
   .xl-toolbar .xl-note{flex:1 1 100%;min-width:0;order:3;font-size:12px}
 
-  /* Thanh tiện ích ghim bảng linh hoạt CHỈ hiển thị trên điện thoại */
-  .tbl-tools{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-size:11.5px;order:4;width:100%}
-  .swipe-hint{color:var(--mu);font-size:11px;line-height:1.3;flex:1;min-width:120px}
-  .freeze-ctrl{display:inline-flex;align-items:center;gap:4px;color:var(--mu);font-weight:600;font-size:11.5px;margin-left:auto;white-space:nowrap}
-  .freeze-ctrl select{padding:4px 6px;font-size:11.5px;font-weight:600;border-radius:7px;background:var(--bg);border-color:var(--bd2);color:var(--tx)}
-
-  /* Hệ thống Freeze Panes linh hoạt 4 chế độ CHỈ áp dụng trên điện thoại */
+  /* Hệ thống Freeze Panes (mặc định ghim tiêu đề + cột Phòng ban) CHỈ áp dụng trên điện thoại */
   .sc{position:relative;isolation:isolate}
   .sc.freeze-head,
   .sc.freeze-both{
@@ -726,17 +719,6 @@ tr.row-new{animation:rowFlash 2.6s ease}
         <input id="q" placeholder="Tìm theo nội dung, văn bản, lãnh đạo, người thực hiện…">
         <button type="button" id="btnExportExcel" class="btn-excel" title="Xuất danh sách đang lọc ra file Excel">⬇ Xuất Excel</button>
       </div>
-      <div class="tbl-tools">
-        <span class="swipe-hint" data-swipe-hint>↔ Vuốt ngang để xem thêm cột</span>
-        <label class="freeze-ctrl">📌 Ghim bảng
-          <select id="freezeMode" data-freeze-sel>
-            <option value="both">Tiêu đề + Cột 1</option>
-            <option value="head">Chỉ tiêu đề</option>
-            <option value="col">Chỉ cột 1</option>
-            <option value="none">Tắt ghim</option>
-          </select>
-        </label>
-      </div>
       <div class="sc freeze-both" data-freeze-sc><table id="taskTbl"></table></div>
     </div>
   </section>
@@ -753,17 +735,6 @@ tr.row-new{animation:rowFlash 2.6s ease}
       </label>
       <span class="xl-note">Tổng hợp công việc chưa hoàn thành, sắp đến hạn và quá hạn cần cập nhật trạng thái</span>
       <button type="button" id="btnExportXl" class="btn-excel" title="Xuất toàn bộ danh sách cần xử lý ra file Excel">⬇ Xuất Excel</button>
-      <div class="tbl-tools">
-        <span class="swipe-hint" data-swipe-hint>↔ Vuốt ngang để xem thêm cột</span>
-        <label class="freeze-ctrl">📌 Ghim bảng
-          <select id="freezeModeXl" data-freeze-sel>
-            <option value="both">Tiêu đề + Cột 1</option>
-            <option value="head">Chỉ tiêu đề</option>
-            <option value="col">Chỉ cột 1</option>
-            <option value="none">Tắt ghim</option>
-          </select>
-        </label>
-      </div>
     </div>
     <div class="card">
       <h3 id="xlAh"></h3>
@@ -981,7 +952,6 @@ const FILTER_YEARS = [2025, 2026, 2027, 2028];
 if (!FILTER_YEARS.includes(CURRENT_YEAR)) FILTER_YEARS.push(CURRENT_YEAR);
 FILTER_YEARS.sort((a, b) => a - b);
 const LOCAL_CACHE_KEY = "dongngac_input_cache_v4";
-const FREEZE_MODE_KEY = "dongngac_freeze_mode_v1";
 const LOCAL_CACHE_TTL = 24 * 60 * 60 * 1000; // 24 giờ hiển thị tức thì, luôn đồng bộ ngầm bản mới nhất
 
 /* ===== TÀI KHOẢN QUẢN TRỊ ADMIN (SHA-256 + salt, đồng bộ với code.gs) ===== */
@@ -1493,36 +1463,7 @@ function updateStatus() {
   }
 }
 
-/* ==================== FREEZE PANEL LINH HOẠT & THANH GHIM NỔI ĐIỆN THOẠI ==================== */
-function getSavedFreezeMode() {
-  try {
-    const v = localStorage.getItem(FREEZE_MODE_KEY);
-    if (["both", "head", "col", "none"].includes(v)) return v;
-  } catch (e) {}
-  return "both";
-}
-
-function applyFreezeMode(mode) {
-  const valid = ["both", "head", "col", "none"].includes(mode) ? mode : "both";
-  try { localStorage.setItem(FREEZE_MODE_KEY, valid); } catch (e) {}
-  document.querySelectorAll("[data-freeze-sel]").forEach(sel => {
-    if (sel.value !== valid) sel.value = valid;
-  });
-  document.querySelectorAll("[data-freeze-sc]").forEach(box => {
-    box.classList.remove("freeze-both", "freeze-head", "freeze-col", "freeze-none");
-    box.classList.add("freeze-" + valid);
-  });
-  const hintMap = {
-    both: "↔ Vuốt ngang/dọc · đã ghim tiêu đề & cột Phòng ban",
-    head: "↔ Vuốt ngang/dọc · đang ghim dòng tiêu đề",
-    col: "↔ Vuốt ngang · đang ghim cột Phòng ban",
-    none: "↔ Vuốt ngang để xem thêm cột · đã tắt ghim"
-  };
-  document.querySelectorAll("[data-swipe-hint]").forEach(sp => {
-    sp.textContent = hintMap[valid];
-  });
-}
-
+/* ==================== THANH GHIM NỔI ĐIỆN THOẠI ==================== */
 function setupFloatBar() {
   const bar = document.querySelector(".bar");
   const fb = el("floatBar");
@@ -2539,10 +2480,6 @@ function init() {
   el("btnExportXl").onclick = exportXlExcel;
   el("reload").onclick = () => fetchRows(true, false);
 
-  document.querySelectorAll("[data-freeze-sel]").forEach(sel => {
-    sel.onchange = () => applyFreezeMode(sel.value);
-  });
-  applyFreezeMode(getSavedFreezeMode());
   setupFloatBar();
 
   el("tabs").onclick = e => {
