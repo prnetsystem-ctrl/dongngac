@@ -346,8 +346,14 @@ tr.row-new{animation:rowFlash 2.6s ease}
 .xl-toolbar .xl-note{color:var(--mu);font-size:12.5px;flex:1;min-width:200px}
 .xl-toolbar #btnExportXl{margin-left:auto}
 
-/* Ẩn hoàn toàn thanh ghim nổi chỉ dành cho điện thoại trên giao diện desktop */
+/* Ẩn hoàn toàn các thành phần chỉ dành cho điện thoại trên giao diện desktop */
 .float-bar{display:none}
+.m-sticky-head{display:none}
+/* Giữ nguyên bố cục 1 hàng desktop (#fltSt | #q | #btnExportExcel) như index-v9 */
+.list-tb-pin{display:contents}
+.list-toolbar #fltSt{order:1}
+.list-toolbar #q{order:2}
+.list-toolbar #btnExportExcel{order:3}
 
 /* Tối ưu bố cục cân đối & freeze panel linh hoạt CHỈ trên điện thoại (≤ 680px) */
 @media (max-width:680px){
@@ -375,25 +381,26 @@ tr.row-new{animation:rowFlash 2.6s ease}
   .float-bar{
     display:flex;
     flex-direction:column;
-    gap:5px;
+    gap:4px;
     position:fixed;
     top:0;left:0;right:0;
     z-index:950;
-    padding:7px 10px 8px;
-    background:rgba(255,255,255,.96);
+    padding:5px 10px 6px;
+    background:var(--card);
     border-bottom:1px solid var(--bd2);
-    box-shadow:0 4px 16px rgba(15,23,42,.16);
-    backdrop-filter:blur(8px);
-    -webkit-backdrop-filter:blur(8px);
+    box-shadow:0 4px 14px rgba(15,23,42,.16);
     transform:translateY(-110%);
     opacity:0;
     pointer-events:none;
-    transition:transform .22s cubic-bezier(.22,.61,.36,1), opacity .18s ease;
+    transition:transform .2s cubic-bezier(.22,.61,.36,1), opacity .16s ease;
   }
   .float-bar.show{
     transform:translateY(0);
     opacity:1;
     pointer-events:auto;
+  }
+  .float-bar.has-pin{
+    box-shadow:none;
   }
   .fb-top{display:flex;align-items:center;gap:6px;min-width:0}
   .fb-chip{
@@ -431,10 +438,71 @@ tr.row-new{animation:rowFlash 2.6s ease}
   .k{padding:9px 11px}
   .k b{font-size:20px}
 
-  .list-toolbar{gap:7px;margin-bottom:10px}
-  .list-toolbar #fltSt{flex:1 1 0;min-width:0}
-  .list-toolbar #btnExportExcel{flex-shrink:0;order:2;padding:7px 12px;font-size:12.5px}
-  .list-toolbar #q{flex:1 1 100%;min-width:0;width:100%;order:3;font-size:13px}
+  /* Cho phép ô Tất cả trạng thái + Xuất Excel bám sát dưới thanh Danh sách / Cần xử lý */
+  .list-toolbar{display:contents}
+  .list-tb-pin{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    position:sticky;
+    top:calc(var(--fb-h, 70px) - 1px);
+    z-index:920;
+    background:var(--card);
+    margin:-11px -11px 7px;
+    padding:7px 11px 6px;
+    border-radius:9px 9px 0 0;
+    border-bottom:1px solid var(--bd);
+  }
+  .list-tb-pin.is-stuck{
+    border-radius:0;
+    border-bottom-color:var(--bd2);
+    box-shadow:-12px 0 0 var(--card), 12px 0 0 var(--card), 0 4px 12px rgba(15,23,42,.14);
+  }
+  .list-tb-pin #fltSt{flex:1 1 0;min-width:0;padding:6px 8px;font-size:12.5px}
+  .list-tb-pin #btnExportExcel{flex-shrink:0;padding:6px 12px;font-size:12.5px}
+  .list-toolbar #q{display:block;width:100%;min-width:0;font-size:13px;margin:0 0 9px}
+
+  /* Thanh tiêu đề bảng #taskTbl ghim đồng bộ cuộn ngang ngay dưới ô Tất cả trạng thái */
+  .m-sticky-head{
+    display:flex;
+    position:fixed;
+    z-index:910;
+    background:var(--bg);
+    color:var(--mu);
+    font-size:12px;
+    font-weight:600;
+    border-left:1px solid var(--bd);
+    border-right:1px solid var(--bd);
+    box-shadow:inset 0 -1.5px 0 var(--bd2), 0 3px 8px rgba(15,23,42,.1);
+    overflow:hidden;
+    pointer-events:none;
+  }
+  .m-sticky-head.hide{display:none !important}
+  .msh-first{
+    flex-shrink:0;
+    background:var(--bg);
+    box-shadow:2px 0 6px -2px rgba(15,23,42,.18), inset -1px 0 0 var(--bd), inset 0 -1.5px 0 var(--bd2);
+    z-index:2;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .msh-rest-clip{
+    flex:1;
+    min-width:0;
+    overflow:hidden;
+    position:relative;
+  }
+  .msh-rest-track{
+    display:flex;
+    will-change:transform;
+  }
+  .msh-cell{
+    flex-shrink:0;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
 
   .xl-toolbar{gap:7px}
   .xl-toolbar .xl-yr-lbl{flex:1 1 0;min-width:0}
@@ -493,6 +561,22 @@ tr.row-new{animation:rowFlash 2.6s ease}
   .sc.freeze-col td[colspan]:first-child,
   .sc.freeze-both td[colspan]:first-child{position:static;box-shadow:none}
 
+  /* Tab Danh sách trên điện thoại cuộn theo trang để đẩy Dashboard lên khỏi màn hình mượt mà */
+  #list .sc.freeze-both{
+    max-height:none;
+    overflow-x:auto;
+    overflow-y:visible;
+    overscroll-behavior:auto;
+  }
+  #list .sc.freeze-both thead th{
+    position:static;
+  }
+  #list .sc.freeze-both thead th:first-child{
+    position:sticky;
+    left:0;
+    z-index:25;
+  }
+
   /* Điều chỉnh độ rộng cột CHỈ trên điện thoại để Tháng/Tuần không chạm Nội dung */
   #taskTbl, .xl-tbl{min-width:1020px}
   #taskTbl th,#taskTbl td,.xl-tbl th,.xl-tbl td{padding:7px 6px;font-size:12px}
@@ -524,7 +608,11 @@ tr.row-new{animation:rowFlash 2.6s ease}
 @media (prefers-color-scheme:dark) and (max-width:680px){
   .status-bar{background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.28);border-left:4px solid #fbbf24;color:#fef3c7}
   .status-bar span.dot{color:#fbbf24}
-  .float-bar{background:rgba(27,33,48,.96);box-shadow:0 4px 18px rgba(0,0,0,.48)}
+  .float-bar{background:var(--card);box-shadow:0 4px 16px rgba(0,0,0,.45)}
+  .float-bar.has-pin{box-shadow:none}
+  .list-tb-pin.is-stuck{box-shadow:-12px 0 0 var(--card), 12px 0 0 var(--card), 0 4px 14px rgba(0,0,0,.45)}
+  .m-sticky-head{box-shadow:inset 0 -1.5px 0 var(--bd2), 0 3px 10px rgba(0,0,0,.42)}
+  .msh-first{box-shadow:3px 0 8px -2px rgba(0,0,0,.55), inset -1px 0 0 var(--bd2), inset 0 -1.5px 0 var(--bd2)}
   .fb-tabs button[data-fb-t="add"]{background:rgba(214,69,61,.15);color:#ff9b94;border-color:rgba(214,69,61,.35)}
   .fb-tabs button[data-fb-t="add"].on{background:rgba(214,69,61,.34);color:#ffd0cc;border-color:#e5736c}
   .fb-tabs button[data-fb-t="list"]{background:rgba(111,155,240,.15);color:#98bcff;border-color:rgba(111,155,240,.35)}
@@ -592,6 +680,9 @@ tr.row-new{animation:rowFlash 2.6s ease}
     <button type="button" data-fb-t="xl">⚠️ Cần xử lý</button>
   </div>
 </div>
+
+<!-- BẢN SAO DÒNG TIÊU ĐỀ BẢNG #taskTbl (CHỈ HIỆN TRÊN ĐIỆN THOẠI KHI CUỘN QUA THEAD) -->
+<div id="listStickyHead" class="m-sticky-head hide" aria-hidden="true"></div>
 
 <main>
   <div id="loadingOverlay">
@@ -715,9 +806,11 @@ tr.row-new{animation:rowFlash 2.6s ease}
     <div class="kpis" id="kpis"></div>
     <div class="card">
       <div class="list-toolbar">
-        <select id="fltSt"><option value="">Tất cả trạng thái</option></select>
+        <div class="list-tb-pin" id="listTbPin">
+          <select id="fltSt"><option value="">Tất cả trạng thái</option></select>
+          <button type="button" id="btnExportExcel" class="btn-excel" title="Xuất danh sách đang lọc ra file Excel">⬇ Xuất Excel</button>
+        </div>
         <input id="q" placeholder="Tìm theo nội dung, văn bản, lãnh đạo, người thực hiện…">
-        <button type="button" id="btnExportExcel" class="btn-excel" title="Xuất danh sách đang lọc ra file Excel">⬇ Xuất Excel</button>
       </div>
       <div class="sc freeze-both" data-freeze-sc><table id="taskTbl"></table></div>
     </div>
@@ -1047,6 +1140,7 @@ function updateAuthUI() {
   const fbAddBtn = document.querySelector('#fbTabs button[data-fb-t="add"]');
   if (fbAddBtn) fbAddBtn.classList.toggle("hide", !isAdmin);
   if (!isAdmin && !el("add").classList.contains("hide")) switchTab("list");
+  if (typeof syncMobilePinnedBarsFn === "function") syncMobilePinnedBarsFn(false);
 }
 
 function openLogin() {
@@ -1210,6 +1304,7 @@ function switchTab(tabCode) {
   if (tabCode !== "add") closeVnCal();
   if (tabCode === "xl") renderXl();
   updateStatus();
+  if (typeof syncMobilePinnedBarsFn === "function") syncMobilePinnedBarsFn(true);
 }
 
 /* ==================== LỊCH TIẾNG VIỆT (dd/mm/yyyy) ==================== */
@@ -1463,32 +1558,146 @@ function updateStatus() {
   }
 }
 
-/* ==================== THANH GHIM NỔI ĐIỆN THOẠI ==================== */
+/* ==================== THANH GHIM NỔI & GHIM Ô TRẠNG THÁI TRÊN ĐIỆN THOẠI ==================== */
+let stickyHeadMetricsReady = false;
+let syncMobilePinnedBarsFn = null;
+
+function rebuildMobileStickyHead() {
+  const sh = el("listStickyHead");
+  const tbl = el("taskTbl");
+  if (!sh || !tbl || window.innerWidth > 680 || el("list").classList.contains("hide")) {
+    if (sh) sh.classList.add("hide");
+    stickyHeadMetricsReady = false;
+    return;
+  }
+  const ths = tbl.querySelectorAll("thead th");
+  if (!ths.length) {
+    sh.innerHTML = "";
+    sh.classList.add("hide");
+    stickyHeadMetricsReady = false;
+    return;
+  }
+  const sc = tbl.parentElement;
+  const firstTh = ths[0];
+  const firstRect = firstTh.getBoundingClientRect();
+  const firstStyle = getComputedStyle(firstTh);
+
+  let restWidth = 0;
+  let restHtml = "";
+  for (let i = 1; i < ths.length; i++) {
+    const r = ths[i].getBoundingClientRect();
+    const cs = getComputedStyle(ths[i]);
+    restWidth += r.width;
+    restHtml += `<div class="msh-cell" style="width:${r.width}px;padding:${cs.paddingTop} ${cs.paddingRight} ${cs.paddingBottom} ${cs.paddingLeft};text-align:${cs.textAlign};line-height:${cs.lineHeight}">${esc(ths[i].textContent.trim())}</div>`;
+  }
+
+  sh.innerHTML =
+    `<div class="msh-first" style="width:${firstRect.width}px;padding:${firstStyle.paddingTop} ${firstStyle.paddingRight} ${firstStyle.paddingBottom} ${firstStyle.paddingLeft};text-align:${firstStyle.textAlign};line-height:${firstStyle.lineHeight}">${esc(firstTh.textContent.trim())}</div>` +
+    `<div class="msh-rest-clip"><div class="msh-rest-track" style="width:${restWidth}px;transform:translate3d(${-(sc ? sc.scrollLeft : 0)}px,0,0)">${restHtml}</div></div>`;
+  stickyHeadMetricsReady = true;
+}
+
 function setupFloatBar() {
   const bar = document.querySelector(".bar");
   const fb = el("floatBar");
+  const pin = el("listTbPin");
+  const sh = el("listStickyHead");
+  const tbl = el("taskTbl");
+  const listSec = el("list");
+  const sc = tbl ? tbl.parentElement : null;
   if (!bar || !fb) return;
 
-  const updateFloat = () => {
-    if (window.innerWidth > 680) {
-      fb.classList.remove("show");
+  const syncMobilePinnedBars = (forceRebuild = false) => {
+    const isMob = window.innerWidth <= 680;
+    if (!isMob) {
+      fb.classList.remove("show", "has-pin");
+      if (pin) pin.classList.remove("is-stuck");
+      if (sh) sh.classList.add("hide");
+      stickyHeadMetricsReady = false;
       return;
     }
-    const rect = bar.getBoundingClientRect();
-    fb.classList.toggle("show", rect.bottom < 0);
+
+    // Luôn đo chính xác chiều cao #floatBar để ô Tất cả trạng thái dính sát không hở khe
+    const fbH = Math.round(fb.getBoundingClientRect().height) || 70;
+    document.documentElement.style.setProperty("--fb-h", fbH + "px");
+
+    const barRect = bar.getBoundingClientRect();
+    const showFb = barRect.bottom < 0;
+    fb.classList.toggle("show", showFb);
+
+    let pinStuck = false;
+    let pinBottom = fbH;
+    if (pin && listSec && !listSec.classList.contains("hide")) {
+      const card = pin.closest(".card");
+      const pinRect = pin.getBoundingClientRect();
+      const cardRect = card ? card.getBoundingClientRect() : null;
+      pinStuck = showFb && pinRect.top <= fbH + 1 && (!cardRect || cardRect.bottom > fbH + pinRect.height + 10);
+      pin.classList.toggle("is-stuck", pinStuck);
+      if (pinStuck) pinBottom = pinRect.bottom;
+    } else if (pin) {
+      pin.classList.remove("is-stuck");
+    }
+    fb.classList.toggle("has-pin", pinStuck);
+
+    if (!sh || !tbl || !sc || !listSec || listSec.classList.contains("hide") || !pinStuck) {
+      if (sh) sh.classList.add("hide");
+      return;
+    }
+
+    const thead = tbl.querySelector("thead");
+    const tbodyRows = tbl.querySelectorAll("tbody tr");
+    if (!thead || tbodyRows.length === 0) {
+      sh.classList.add("hide");
+      return;
+    }
+    const theadRect = thead.getBoundingClientRect();
+    const tblRect = tbl.getBoundingClientRect();
+    const showSh = theadRect.top < pinBottom - 1 && tblRect.bottom > pinBottom + 38;
+    if (!showSh) {
+      sh.classList.add("hide");
+      return;
+    }
+
+    if (forceRebuild || !stickyHeadMetricsReady || !sh.firstChild) {
+      rebuildMobileStickyHead();
+    }
+    const scRect = sc.getBoundingClientRect();
+    sh.style.top = (Math.floor(pinBottom) - 1) + "px";
+    sh.style.left = Math.round(scRect.left) + "px";
+    sh.style.width = Math.round(scRect.width) + "px";
+    const track = sh.querySelector(".msh-rest-track");
+    if (track) track.style.transform = `translate3d(${-sc.scrollLeft}px,0,0)`;
+    sh.classList.remove("hide");
+  };
+
+  syncMobilePinnedBarsFn = syncMobilePinnedBars;
+
+  let rafId = 0;
+  const scheduleSync = (rebuild = false) => {
+    if (rafId && !rebuild) return;
+    if (rebuild) stickyHeadMetricsReady = false;
+    rafId = requestAnimationFrame(() => {
+      rafId = 0;
+      syncMobilePinnedBars(rebuild);
+    });
   };
 
   if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(entries => {
-      if (window.innerWidth > 680) { fb.classList.remove("show"); return; }
-      const entry = entries[0];
-      const show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-      fb.classList.toggle("show", show);
-    }, { threshold: 0 });
+    const io = new IntersectionObserver(() => scheduleSync(false), { threshold: 0 });
     io.observe(bar);
   }
-  window.addEventListener("scroll", updateFloat, { passive: true });
-  window.addEventListener("resize", updateFloat, { passive: true });
+  window.addEventListener("scroll", () => scheduleSync(false), { passive: true });
+  window.addEventListener("resize", () => scheduleSync(true), { passive: true });
+  if (sc) {
+    sc.addEventListener("scroll", () => {
+      if (!sh || sh.classList.contains("hide")) return;
+      const track = sh.querySelector(".msh-rest-track");
+      if (track) track.style.transform = `translate3d(${-sc.scrollLeft}px,0,0)`;
+    }, { passive: true });
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => scheduleSync(true));
+  }
 
   el("fbFilter").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
   el("fbReload").onclick = () => fetchRows(true, false);
@@ -1498,6 +1707,8 @@ function setupFloatBar() {
     switchTab(btn.dataset.fbT);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  syncMobilePinnedBars(true);
 }
 
 function fillSelects() {
@@ -1841,6 +2052,8 @@ function renderList() {
     setTimeout(() => { lastNewKey = ""; }, 2800);
   }
   renderXl();
+  stickyHeadMetricsReady = false;
+  if (typeof syncMobilePinnedBarsFn === "function") syncMobilePinnedBarsFn(true);
 }
 
 function renderRecent() {
@@ -2473,7 +2686,20 @@ function init() {
     renderList();
     updateStatus();
   };
-  el("fltSt").onchange = renderList;
+  el("fltSt").onchange = () => {
+    const pin = el("listTbPin");
+    const wasStuck = !!(pin && pin.classList.contains("is-stuck") && window.innerWidth <= 680);
+    renderList();
+    if (wasStuck) {
+      const card = pin.closest(".card");
+      const fbH = Math.round(el("floatBar").getBoundingClientRect().height) || 70;
+      if (card) {
+        const cardDocTop = card.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: Math.max(0, cardDocTop - fbH + 1), behavior: "auto" });
+      }
+      if (typeof syncMobilePinnedBarsFn === "function") syncMobilePinnedBarsFn(true);
+    }
+  };
   el("q").oninput = renderList;
   el("btnExportExcel").onclick = exportListExcel;
   el("xlYear").onchange = () => { renderXl(); updateStatus(); };
